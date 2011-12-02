@@ -1,6 +1,7 @@
 The "yamlfile" module included with libcrange allows you to specify clusters using a directory full of yaml files.  To use this module, put "loadmodule yamlfile" in /etc/range.conf.
 
-By default, it looks in /etc/range/*.yaml for these files.  Each cluster is represented by one file named CLUSTER.yaml, where CLUSTER is the name of the cluster you want.
+By default, it looks in /etc/range/*.yaml for these files.  Each cluster is represented by one file named CLUSTER.yaml, where CLUSTER is the name of the cluster you want.  These YAML files should consist of a single toplevel dictionary - keynames of this dictionary become keys of the cluster, and values should be either YAML lists of range expressions or scalar range expressions.  Lists will be and-ed together to produce the final result.  Recursive lookups are allowed - you can have a value that refers to another %cluster:KEY, for example.
+
 Example:
 
 <pre>
