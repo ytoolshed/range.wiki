@@ -1,6 +1,6 @@
     I installed range [had to bang my head every other minute] on a VM which had 'minimal fedora (16) installation [kernel 3.1.0])',
     
-    These are the few important steps i went through (feel free to mail me if you don't get it working)
+    These are the few important steps i went through (feel free to mail me <vigith@gmail.com> if you don't get it working)
 
     $ yum install perl-ExtUtils-MakeMaker
     $ yum install perl-ExtUtils-Embed
