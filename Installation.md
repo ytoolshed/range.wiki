@@ -10,6 +10,12 @@
     $ yum install flex bison
     $ yum install libyaml libyaml-devel
     $ yum install sqlite-devel
+    $ yum install automake
+    $ yum install libtool
+    $ yum install apr-util-devel
+    $ yum install httpd-devel
+    $ yum install perl-Test-Simple
+    $ yum -y install perl-libwww-perl
 
     clone from git: https://github.com/ytoolshed/range.git
 
@@ -45,7 +51,8 @@
 
     $ yum -y install mod_perl
 
-    add "LoadModules ranged_module modules/mod_ranged.so" in /etc/httpd/conf/httpd.conf
+    (not required, we copy the conf manually anyways)
+    add "LoadModule ranged_module modules/mod_ranged.so" in /etc/httpd/conf/httpd.conf
 
     libperl was missing.. added the directory name under /etc/ld.so.conf.d/
     $ cat /etc/ld.so.conf.d/libperl.conf
@@ -60,6 +67,11 @@
     No nodes specified.
     WARN: NO_FUNCTION: allcluster
     [vigith@range1 ~]$
+
+    edit /usr/local/share/perl5/Seco/Data/Range.pm and change range.ysm to range (or any other name)
+
+    if your system is 64 bit, you might have to do
+    sudo ln -s /usr/lib/libcrange.so.0 /lib64/libcrange.so.0
 
     i banged my head reading the code (and even editing) only to find that, the error was due to a conf file missing @ /etc/range.conf
 
