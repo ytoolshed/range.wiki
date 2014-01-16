@@ -7,15 +7,15 @@
     erikwb> that's it
     erikwb> then put *.yaml in /etc/range/
     erikwb> yaml files are:
-    erikwb> [ebourget@ela4-admin02 range]$ cat ela4-zeppelin1.yaml 
+    erikwb> [ebourget@host range]$ cat cluster-name.yaml 
     erikwb> ALL:
-    erikwb> - ela4-app0240.prod.linkedin.com
-    erikwb> - ela4-app0357.prod.linkedin.com
+    erikwb> - hostname1
+    erikwb> - hostnam2
     erikwb> CLUSTER:
-    erikwb> - ela4-app0240.prod.linkedin.com
-    erikwb> - ela4-app0357.prod.linkedin.com
-    erikwb> CONFIG: zeppelin-war-PROD-ELA4-0.0.1140-RC4.15145
-    erikwb> CONTAINER: zeppelin
+    erikwb> - hostname1
+    erikwb> - hostname2
+    erikwb> CONFIG: app-config-version-1.2.3
+    erikwb> CONTAINER: appname
     erikwb> CONTEXTPATH:
     erikwb> etc
     nrh> builds fine on osx
