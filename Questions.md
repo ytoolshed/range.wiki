@@ -14,3 +14,16 @@ also, there are set operations,
 * @xyz,&@abc has all the hosts both in group xyz and group abc.
 
 3. why do we need librange?
+
+4. Where can I find logs?
+
+* You can see queries in apache access and error logs
+* Some logging is in messages/syslog if things are not working (more often the case during setup/install)
+* You can attach strace to httpd and follow forks to get more detailed "logging"  and insight into what mod_range and libcrange are doing
+  * The following bash function works on RHEL7, should work on prior versions/Fedora too; it logs to /tmp/stracelog:
+
+    strace_http ()
+    {
+        export pids=$(ps -ef | grep http | grep -v grep  | awk '{print $2}' | while read pid; do echo -ne "-p $pid "; done );
+        strace -f $pids 2>&1 | tee /tmp/strace.log
+    }
