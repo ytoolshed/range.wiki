@@ -36,11 +36,13 @@ also, there are set operations,
 * You can attach strace to httpd and follow forks to get more detailed "logging"  and insight into what mod_range and libcrange are doing
   * The following bash function works on RHEL7, should work on prior versions/Fedora too; it logs to /tmp/strace.log:
 
+    ```
     strace_http ()
     {
         export pids=$(ps -ef | grep http | grep -v grep  | awk '{print $2}' | while read pid; do echo -ne "-p $pid "; done );
         strace -f $pids 2>&1 | tee /tmp/strace.log
     }
+    ```
 
    * This can be handy if you are not sure what directory you should put files in or why mod_range/libcrange is not doing what you expect. 
 
