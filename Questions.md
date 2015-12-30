@@ -1,4 +1,4 @@
-1. What's the difference between 'ALL' and 'CLUSTER'?
+## What's the difference between 'ALL' and 'CLUSTER'?
 
  * The difference is what is defined in the YAML file. In this example, they are the same, but they can be different. CLUSTER is the default key, so if you omit the key, you will get :CLUSTER, but you must explicitly ask for :ALL.
 
@@ -12,7 +12,7 @@
     CONTAINER: appname
     CONTEXTPATH:
 
-2. how do you query HOSTS and GROUPS?
+## how do you query HOSTS and GROUPS?
 
 The basic syntax is:
 
@@ -27,9 +27,11 @@ also, there are set operations,
  * @xyz,&@abc has all the hosts both in group xyz and group abc.
 
 
-3. why do we need librange?
+## Why do we need this?
 
-4. Where can I find logs?
+The use of libcrange and mod_range is a very powerful tool for managing large groups of servers. When you have a very large environment (like Yahoo, Square, etc), it is very helpful to be able to make logical groupings of servers somewhere outside DNS. Additionally, libcrange provides an excellent shorthand, as well as set operations, in order to manipulate hostnames more effectively and more efficiently than any glob or loop possibly could.
+
+## Where can I find logs?
 
 * You can see queries in apache access and error logs
 * Some logging is in messages/syslog if things are not working (more often the case during setup/install)
@@ -46,7 +48,7 @@ also, there are set operations,
 
    * This can be handy if you are not sure what directory you should put files in or why mod_range/libcrange is not doing what you expect. 
 
-5. How important is the contents and order of /etc/range.conf?
+## How important is the contents and order of /etc/range.conf?
 
  * VERY. Based on my experience, I would recommend enabling only the module you intend to use, e.g. if you intend to only use yaml files, your range.conf might look like: 
 
