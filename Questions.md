@@ -48,12 +48,14 @@ also, there are set operations,
 
  * VERY. Based on my experience, I would recommend enabling only the module you intend to use, e.g. if you intend to only use yaml files, your range.conf might look like: 
 
+   ``` 
     $ cat /etc/range.conf
-    \#loadmodule ip
-    \#loadmodule yst-ip-list
+    #loadmodule ip
+    #loadmodule yst-ip-list
     loadmodule yamlfile
-    \#perlmodule LibrangeUtils
-    \#perlmodule LibrangeAdminscf
-    \#loadmodule nodescf
+    #perlmodule LibrangeUtils
+    #perlmodule LibrangeAdminscf
+    #loadmodule nodescf
+    ```
 
  * I only intend to use yaml files, and before commenting everything, else, including nodescf, libcrange only looked for .cf files to respond to a query.
